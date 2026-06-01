@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>日期與時間</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #0f0f1a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+.clock {
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  padding: 3rem 4rem;
+  border-radius: 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.time {
+  font-size: 5rem;
+  font-weight: 300;
+  color: #e0e0ff;
+  letter-spacing: 4px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 40px rgba(100,100,255,0.15);
+}
+.date {
+  font-size: 1.4rem;
+  color: #8888aa;
+  margin-top: 0.75rem;
+  letter-spacing: 1px;
+}
+.seconds {
+  font-size: 2rem;
+  color: #6666aa;
+  min-width: 3ch;
+  display: inline-block;
+  text-align: left;
+}
+.sep { animation: blink 1s step-end infinite; }
+@keyframes blink { 50% { opacity: 0.3; } }
+</style>
+</head>
+<body>
+<div class="clock">
+  <div class="time" id="time">
+    <span id="hours">00</span><span class="sep">:</span><span id="minutes">00</span><span class="sep">:</span><span id="seconds" class="seconds">00</span>
+  </div>
+  <div class="date" id="date"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const days = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+function pad(n) { return String(n).padStart(2,'0'); }
+
+function update() {
+  const now = new Date();
+  $('hours').textContent = pad(now.getHours());
+  $('minutes').textContent = pad(now.getMinutes());
+  $('seconds').textContent = pad(now.getSeconds());
+  $('date').textContent = `${now.getFullYear()}年${pad(now.getMonth()+1)}月${pad(now.getDate())}日 ${days[now.getDay()]}`;
+}
+
+update();
+setInterval(update, 1000);
+</script>
+</body>
+</html>
